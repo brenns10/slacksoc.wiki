@@ -18,4 +18,5 @@ Refer to the following wiki pages in order to learn what you need to know about 
 - [Bot Architecture](Plugins-%232-Event-Handlers)
 - [Using the Slack API](Plugins-%233-Slack-API)
 - [Configuration](Plugins-%234-Configuration)
-- Concurrency
+- [Concurrency](Plugins-%235-Concurrency)
+- [State](Plugins-%236-State)
