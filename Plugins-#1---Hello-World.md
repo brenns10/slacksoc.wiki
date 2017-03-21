@@ -63,9 +63,9 @@ func (h *hello) HelloWorld(bot *lib.Bot, evt *slack.MessageEvent) error {
 }
 ```
 
-This function is of type `MessageHandler`. The type is called that because this function is an "event handler" - it is called when a matching event arrives at the bot. In particular, this one will be called when a message comes in that contains the word "hello". The handler takes as its first argument an instance of the bot, and as its second argument, a pointer to an object giving lots of information about the message that just came in. It returns nil, or an error if it occurs.
+This function is of type `MessageHandler`. The type is called that because this function is an "event handler" - it is called when a matching event arrives at the bot. In particular, this one will be called when a message that contains the world "hello" comes in. The handler takes as its first argument an instance of the bot, and as its second argument, a pointer to an object giving lots of information about the message that just came in. It returns nil, or an error if it occurs.
 
-The body of the function simply uses a helper function provided by Slacksoc to reply to the message. This helper sends the message to the same "channel" that the original event came in on (whether that is a direct message, public channel, or group). It does not @mention the author.
+The body of the function simply uses a helper function provided by Slacksoc to reply to the message. This helper sends the message to the same channel that the original event came in on (whether that is a direct message, public channel, or group).
 
 ### The plugin constructor
 
@@ -83,7 +83,7 @@ The constructor has to do two things. First, it must create an instance of the p
 
 ### Putting it together
 
-In order to use this plugin, the `slacksoc/lib` code must be told that it exists. We use the [`lib.Register`](https://godoc.org/github.com/brenns10/slacksoc/lib#Register) function to add the plugin to an internal list of available plugins. At this time, we give the plugin a name (`Hello`):
+In order to use this plugin, the `lib` code must be told that it exists. We use the [`lib.Register`](https://godoc.org/github.com/brenns10/slacksoc/lib#Register) function to add the plugin to an internal list of available plugins. At this time, we give the plugin a name (`Hello`):
 
 ```go
 lib.Register("Hello", newHello)
