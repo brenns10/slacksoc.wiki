@@ -15,7 +15,7 @@ For testing, you'll need an API key. An easy solution is to create your own Slac
 Refer to the following wiki pages in order to learn what you need to know about making plugins.
 
 - [Hello World](Plugins-%231---Hello-World)
-- Bot Architecture
+- [Bot Architecture](Plugins-%232-Event-Handlers)
 - Using the Slack API
 - Configuration
 - Concurrency
