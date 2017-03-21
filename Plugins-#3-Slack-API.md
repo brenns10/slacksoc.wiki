@@ -11,6 +11,24 @@ As we've already seen, Slacksoc provides some utilities to make replying and rea
 
 You can use these without any worries about blocking the bot.
 
+### IDs and Mentions
+
+When constructing mentions, you should be aware of a couple things. First, the Slack API refers to users, channels, and most other things by an ID. The ID is an alphanumeric string that may look something like this: `C09B4TCCQ`. The API communicates only in terms of IDs, and messages themselves contain IDs rather than actual usernames.
+
+So when you @mention someone, your message actually looks like this: `<@U09B4TCCQ>: yo!`. When you write a channel name, your message looks more like this: `check out <#C09B4TCCQ>`. If you want your bot to be able to construct and/or recognize these things, you may want some help.
+
+First of all, given an ID, you can immediately tell if it corresponds to a **C**hannel, **U**ser, **D**M, **G**roup, or **F**ile by its first letter. To make this readable in code, use the functions [`Is(DM|Channel|User|Group|DM|File)`](https://godoc.org/github.com/brenns10/slacksoc/lib#IsChannel).
+
+Next, if you want to create a mention, use these handy bot methods, *none of which block*:
+
+- [`bot.Mention`](https://godoc.org/github.com/brenns10/slacksoc/lib#Bot.Mention), `bot.MentionI`, `bot.MentionN`: these take a User, ID, or Name, and return a string containing an @mention
+- [`bot.SayChannelI`](https://godoc.org/github.com/brenns10/slacksoc/lib#Bot.SayChannelI), `bot.SayChannelN`: these take a channel ID or name and return a string containing a linked #channel mention.
+- [`bot.SpecialMention`](https://godoc.org/github.com/brenns10/slacksoc/lib#Bot.SpecialMention): takes a string (either "channel", "here", "group", or "everyone") and creates a special @mention string out of it.
+
+To parse a user mention into the ID it contains, use this function rather than trying to do it yourself:
+
+- [`ParseUserMention`](https://godoc.org/github.com/brenns10/slacksoc/lib#ParseUserMention) - note that it is part of the library, not a method of the bot
+
 ### Users and Channels
 
 Before turning to the API, some of the answers you're looking for (about users and channels, at least) may be available from the bot already. When Slacksoc connects to the bot, it receives a ton of info about the users and channels on the team. It saves that info, and keeps it up to date as it changes on the team. You can ask the bot for this information using the following functions, *none of which block*:
@@ -71,24 +89,6 @@ type UserProfile struct {
 ```
 
 Channels do not have nearly as much interesting information associated with them. However, you can get info (like lists of users in the channel) from the API. Details on that are coming right up.
-
-### IDs and Mentions
-
-When constructing mentions, you should be aware of a couple things. First, the Slack API refers to users, channels, and most other things by an ID. The ID is an alphanumeric string that may look something like this: `C09B4TCCQ`. The API communicates only in terms of IDs, and messages themselves contain IDs rather than actual usernames.
-
-So when you @mention someone, your message actually looks like this: `<@U09B4TCCQ>: yo!`. When you write a channel name, your message looks more like this: `check out <#C09B4TCCQ>`. If you want your bot to be able to construct and/or recognize these things, you may want some help.
-
-First of all, given an ID, you can immediately tell if it corresponds to a **C**hannel, **U**ser, **D**M, **G**roup, or **F**ile by its first letter. To make this readable in code, use the functions [`Is(DM|Channel|User|Group|DM|File)`](https://godoc.org/github.com/brenns10/slacksoc/lib#IsChannel).
-
-Next, if you want to create a mention, use these handy bot methods, *none of which block*:
-
-- [`bot.Mention`](https://godoc.org/github.com/brenns10/slacksoc/lib#Bot.Mention), `bot.MentionI`, `bot.MentionN`: these take a User, ID, or Name, and return a string containing an @mention
-- [`bot.SayChannelI`](https://godoc.org/github.com/brenns10/slacksoc/lib#Bot.SayChannelI), `bot.SayChannelN`: these take a channel ID or name and return a string containing a linked #channel mention.
-- [`bot.SpecialMention`](https://godoc.org/github.com/brenns10/slacksoc/lib#Bot.SpecialMention): takes a string (either "channel", "here", "group", or "everyone") and creates a special @mention string out of it.
-
-To parse a user mention into the ID it contains, use this function rather than trying to do it yourself:
-
-- [`ParseUserMention`](https://godoc.org/github.com/brenns10/slacksoc/lib#ParseUserMention) - note that it is part of the library, not a method of the bot
 
 ### The API
 
