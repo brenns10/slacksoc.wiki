@@ -102,7 +102,7 @@ The Bot contains another struct member named [`API`](https://godoc.org/github.co
 
 However, **every method of API blocks**, and so you need to take care to avoid blocking the main thread!
 
-The nice and easy way to do this is to make your whole handler run in a goroutine. See the next section (concurrency) for information about how to do this - *it's not hard!* The TL;DR is:
+The nice and easy way to do this is to make your whole handler run in a goroutine. See the concurrency section for information about how to do this - *it's not hard!* The TL;DR is:
 
 ```go
 func (l *lov) Foobar(bot *lib.Bot, evt *slack.MessageEvent) error {
