@@ -17,5 +17,5 @@ Refer to the following wiki pages in order to learn what you need to know about 
 - [Hello World](Plugins-%231---Hello-World)
 - [Bot Architecture](Plugins-%232-Event-Handlers)
 - [Using the Slack API](Plugins-%233-Slack-API)
-- Configuration
+- [Configuration](Plugins-%234-Configuration)
 - Concurrency
