@@ -1,4 +1,4 @@
-This is a short tutorial that will walk you through creating a Slacksoc plugin - the fundamental unit of customization for your new Slack bot. We assume here that you have Go installed, and a Slack API token created. Without further ado, here is a "hello world" plugin for Slacksoc:
+This is a short tutorial that will walk you through creating a Slacksoc plugin - the fundamental unit of customization for your new Slack bot. We assume here that you have Go and slacksoc installed, and a Slack API token created. Without further ado, here is a "hello world" plugin for Slacksoc:
 
 ```go
 package main
