@@ -29,6 +29,8 @@ To parse a user mention into the ID it contains, use this function rather than t
 
 - [`ParseUserMention`](https://godoc.org/github.com/brenns10/slacksoc/lib#ParseUserMention) - note that it is part of the library, not a method of the bot
 
+See more documentation on message formatting [here](https://api.slack.com/docs/message-formatting).
+
 ### Users and Channels
 
 Before turning to the API, some of the answers you're looking for (about users and channels, at least) may be available from the bot already. When Slacksoc connects to the bot, it receives a ton of info about the users and channels on the team. It saves that info, and keeps it up to date as it changes on the team. You can ask the bot for this information using the following functions, *none of which block*:
