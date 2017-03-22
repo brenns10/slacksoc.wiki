@@ -41,7 +41,7 @@ func IPrintMessages(bot *lib.Bot, evt slack.RTMEvent) error {
 Doing this type assertion would get a bit obnoxious if you had to do it for every plugin. For this reason, we have the `MessageHandler` type. That is, functions with the following signature:
 
 ```go
-func ImAnEventHandler(bot *lib.Bot, evt *slack.MessageEvent) error {
+func ImAMessageHandler(bot *lib.Bot, evt *slack.MessageEvent) error {
 	// code here!
 }
 ```
