@@ -29,7 +29,7 @@ An `RTMEvent` is not the most useful struct you could have. The Slack Go library
 If you've registered a handler for a particular type of event, you can simply use a [type assertion](https://tour.golang.org/methods/15) to get the more specific type event out of the `RTMEvent.Data` field. To illustrate this, here is a simple handler for [`MessageEvent`](https://godoc.org/github.com/nlopes/slack#MessageEvent):
 
 ```go
-func (bot *Bot) OnMessage(bot *lib.Bot, evt slack.RTMEvent) error {
+func MessageHandler(bot *lib.Bot, evt slack.RTMEvent) error {
 	msgEvent := evt.Data.(*slack.MessageEvent)
 	fmt.Println(evt.Msg.Text)
 	return nil
