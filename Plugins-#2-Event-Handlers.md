@@ -115,3 +115,5 @@ Out: <not triggered>
 ```
 
 **Note:** When using the `args` slice, make sure to check its length and handle that properly - otherwise you could cause an index out of bounds panic that crashes the whole bot!
+
+**Second Note:** If the user fails to enter a message which can be parsed (maybe it has unbalanced quotes), your event handler will not be called. This may be addressed in the future.
