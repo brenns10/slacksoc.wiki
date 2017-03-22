@@ -84,10 +84,34 @@ func Echo(bot *lib.Bot, evt *slack.MessageEvent, args []string) error {
 	}
 	// args[0] is the command name (e.g. "echo")
 	// But you don't need to check it because OnCommand does it for you
-	bot.Reply(evt, fmt.Sprintf("your argument was:%s\n", args[1]))
+	bot.Reply(evt, fmt.Sprintf("your argument was:%s", args[1]))
 	return nil
 }
 ```
 
-In other words, the command handler is simply a message handler, but with a slice of parsed arguments. Make sure to check the number of arguments and handle that properly - otherwise you could cause an index out of bounds panic that crashes the whole bot!
+As you can see, a `CommandHandler` is simply a `MessageHandler`, but it takes an additional parameter: the slice of parsed arguments. You could register this as follows:
 
+```go
+bot.OnCommand("echo", Echo)
+```
+
+Then, the following messages illustrate the Echo command's behavior:
+
+```
+In: @slacksoc: echo hello world
+Out: your argument was:hello
+
+In: @slacksoc: echo "hello world"
+Out: your argument was:hello world
+
+In: @slacksoc: echo 'hello "world"'
+Out: your argument was:hello "world"
+
+In: @slacksoc: echo
+Out: <help text>
+
+In: echo
+Out: <not triggered>
+```
+
+**Note:** When using the `args` slice, make sure to check its length and handle that properly - otherwise you could cause an index out of bounds panic that crashes the whole bot!
