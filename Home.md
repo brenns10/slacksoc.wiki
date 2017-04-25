@@ -24,7 +24,7 @@ Refer to the following wiki pages in order to learn what you need to know about 
 ### Resources
 
 - [Bot API Reference](https://godoc.org/github.com/brenns10/slacksoc/lib)
-- [Core Plugins](https://godoc.org/github.com/brenns10/slacksoc/lib) - reading the code for core plugins can help you learn
+- [Core Plugins](https://github.com/brenns10/slacksoc/tree/master/plugins) - reading the code for core plugins can help you learn
 - [Go Slack API Reference](https://godoc.org/github.com/nlopes/slack)
 - [Slack API Reference](https://api.slack.com/)
 - [mapstructure Reference](https://godoc.org/github.com/mitchellh/mapstructure)
