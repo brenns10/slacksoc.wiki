@@ -48,8 +48,8 @@ This will not immediately save the state. Instead, it will just notify the bot o
 In your `config.yaml`, you can set two different fields to control this:
 
 ```yaml
-stateFile: "state.gob"
-saveDelay: 10
+statefile: "state.gob"
+savedelay: 10
 ```
 
-The `stateFile` variable is the filename used for your state file. It should probably have the `.gob` suffix, because it uses Go's gob format. `saveDelay` is the minimum time in between saves, in seconds.
+The `statefile` variable is the filename used for your state file. It should probably have the `.gob` suffix, because it uses Go's gob format. `savedelay` is the minimum time in between saves, in seconds.
