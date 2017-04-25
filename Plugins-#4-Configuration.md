@@ -59,17 +59,12 @@ Note that some fields are upper case and some are lower-case. The upper-case one
 
 Mapstructure does one funny thing - to fill up a field named `Replies`, it will look for the map key with the lower-case version of its name -- `replies`. Mapstructure will only lower the case of the first letter, so to fill `ApiKey` it will look for the key `apiKey`. Just keep that in mind when defining structs and then writing config files with them. You can read their documentation for more thorough information.
 
-To parse the Respond config, it is really this simple piece of code lifted directly from the constructor:
+Although you could use the Mapstructure library directly, there's one thing it doesn't handle. Mapstructure is perfectly happy if struct fields are missing values, and it's also perfectly happy if the YAML file contains fields your struct doesn't have. Those are both things you'll probably want to raise errors for. So, slacksoc provides a convenient [`Bot.Configure()`](https://godoc.org/github.com/brenns10/slacksoc/lib#Bot.Configure) function to wrap up Mapstructure's functionality with these error checks. The first argument is the config object you want to parse. The second argument is a pointer to the destination struct to fill. The final argument is a slice of names (the upper case version) of required fields. No errors are returned because if any occur, it's a crash! This code, directly from the Respond plugin, illustrates how simple it is:
 
 ```go
 var respond respond
-err := mapstructure.Decode(config, &respond)
-if err != nil {
-	return nil
-}
+bot.Configure(config, &respond, []string{"Responses"})
 ```
-
-One thing to be careful of right now: mapstructure will be perfectly happy if some fields don't exist! Therefore, you could get a `response` entry with no `Trigger` field. An upcoming version of Slacksoc will likely contain a helper function to raise an error if any config items are not provided.
 
 ### TADA
 
